@@ -5,6 +5,14 @@
       <stop offset="0%" stop-color="#c9974b" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#f8f1e3" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="goldShimmer" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="260" y2="0">
+      <stop offset="0%" stop-color="#8c5828" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#c9974b" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#f5d47a" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#c9974b" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#8c5828" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-300 0;-300 0;1500 0" keyTimes="0;0.45;1" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
     <clipPath id="frame"><rect width="1200" height="420" rx="14"/></clipPath>
   </defs>
 
@@ -29,14 +37,18 @@
       <text x="0" y="6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#f8e3be">Z</text>
     </g>
 
-    <!-- Arcane Mage Emblem: Rune Circle, Crossed Blades & Crystal -->
+    <!-- Arcane Mage Emblem: Rotating Rune Circle, Crossed Blades & Crystal -->
     <g transform="translate(600,88)">
-      <circle r="36" fill="none" stroke="#8c5828" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 3"/>
-      <line x1="-28" y1="22" x2="28" y2="-24" stroke="#8c5828" stroke-width="2.4" stroke-linecap="round"/>
-      <line x1="28" y1="22" x2="-28" y2="-24" stroke="#8c5828" stroke-width="2.4" stroke-linecap="round"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="42s" repeatCount="indefinite"/>
+        <circle r="37" fill="none" stroke="#8c5828" stroke-opacity="0.38" stroke-width="1.1" stroke-dasharray="5 4"/>
+        <circle r="31" fill="none" stroke="#8f2428" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="2 6"/>
+      </g>
+      <line x1="-26" y1="20" x2="26" y2="-22" stroke="#8c5828" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="26" y1="20" x2="-26" y2="-22" stroke="#8c5828" stroke-width="2.4" stroke-linecap="round"/>
       <polygon points="0,-18 13,0 0,18 -13,0" fill="#f3e6cf" stroke="#8c5828" stroke-width="1.6"/>
       <circle cx="0" cy="0" r="4" fill="#8f2428">
-        <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
       </circle>
     </g>
 
@@ -45,8 +57,11 @@
       KITAB I  ·  CATATAN PENGELANA ABADI
     </text>
 
-    <!-- Title -->
+    <!-- Title + Shimmer -->
     <text x="600" y="218" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="#231c15">
+      Hikayat Penyihir Tanpa Nama
+    </text>
+    <text x="600" y="218" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="url(#goldShimmer)">
       Hikayat Penyihir Tanpa Nama
     </text>
     <text x="600" y="264" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="24" fill="#8c5828">
