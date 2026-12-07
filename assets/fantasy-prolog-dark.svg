@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="100%" height="100%">
+  <!-- Chapter Heading -->
+  <text x="440" y="28" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="4.5" fill="#d9b46c">PROLOG</text>
+  <text x="440" y="62" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" fill="#f4ebda">Jejak di Atas Debu Kerajaan</text>
+  <line x1="330" y1="80" x2="424" y2="80" stroke="#d9b46c" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="440" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#d9b46c">✦</text>
+  <line x1="456" y1="80" x2="550" y2="80" stroke="#d9b46c" stroke-opacity="0.45" stroke-width="1"/>
+
+  <!-- Paragraph 1 with Drop Cap -->
+  <text x="44" y="156" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" fill="#d9b46c">S</text>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#e8dfd1" opacity="0.93">
+    <text x="86" y="128">udah lebih dari seribu tahun sejak terakhir kali seseorang memanggilnya dengan nama</text>
+    <text x="86" y="154">asli. Kerajaan tempat ia dilahirkan kini tinggal legenda yang diceritakan pelan di dekat</text>
+    <text x="44" y="180">perapian, sementara benteng-benteng yang dulu menjulang tinggi telah berubah menjadi</text>
+    <text x="44" y="206">bukit berlumut tempat angin utara beristirahat.</text>
+
+    <!-- Paragraph 2 -->
+    <text x="44" y="246">Berbekal jubah lusuh, sebilah belati tua, tongkat kayu yang menyimpan bara sihir redup,</text>
+    <text x="44" y="272">serta kitab kulit yang halamannya nyaris tak terhitung, sang penyihir terus berjalan dari</text>
+    <text x="44" y="298">satu negeri ke negeri lain, menyaksikan para raja naik takhta hingga bintang-bintang bergeser.</text>
+  </g>
+</svg>
