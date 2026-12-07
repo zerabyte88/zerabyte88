@@ -1,4 +1,4 @@
-name: generate lo-fi forest contribution graph
+name: generate fantasy kingdom contribution graph
 
 on:
   schedule:

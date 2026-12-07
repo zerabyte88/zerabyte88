@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Lo-fi Forest Night GitHub contribution graph SVGs (dark & light)."""
+"""Generate Fantasy Kingdom GitHub contribution graph SVGs (dark & light)."""
 
 import argparse
 import datetime
@@ -43,26 +43,26 @@ PLANT_HEIGHTS = [0.0, 4.0, 6.5, 9.0, 11.0]
 
 THEMES = {
     "dark": {
-        "bg": "#0f1a14",
-        "border": "#7fb77e",
-        "border_opacity": "0.28",
-        "soil": "#16241c",
-        "levels": ["#16241c", "#2d5a41", "#4f8c66", "#7fb77e", "#b7e4c7"],
-        "bud": "#f4d58d",
-        "month_text": "#7fb77e",
-        "total_text": "#e8dcc4",
-        "legend_text": "#7fb77e",
+        "bg": "#141118",
+        "border": "#d9b46c",
+        "border_opacity": "0.38",
+        "soil": "#211c26",
+        "levels": ["#211c26", "#4f2d4f", "#8f2428", "#c97a36", "#f5d47a"],
+        "bud": "#7dd3fc",
+        "month_text": "#bfb29f",
+        "total_text": "#f4ebda",
+        "legend_text": "#d9b46c",
     },
     "light": {
-        "bg": "#f8faf8",
-        "border": "#52b788",
-        "border_opacity": "0.55",
-        "soil": "#e8efe9",
-        "levels": ["#e8efe9", "#b7e4c7", "#74c69d", "#40916c", "#1b4332"],
+        "bg": "#f8f1e3",
+        "border": "#8c5828",
+        "border_opacity": "0.45",
+        "soil": "#ede2ce",
+        "levels": ["#ede2ce", "#d8b798", "#b86b4b", "#8f2428", "#4f1b24"],
         "bud": "#d97706",
-        "month_text": "#52796f",
-        "total_text": "#1b4332",
-        "legend_text": "#52796f",
+        "month_text": "#5c4b3b",
+        "total_text": "#231c15",
+        "legend_text": "#8c5828",
     },
 }
 
@@ -262,7 +262,7 @@ def render_svg(calendar: dict, theme_name: str) -> str:
 
     right_edge = origin_x + grid_w
     more_x = right_edge
-    legend_squares_start = right_edge - 34 - (5 * step - gap)
+    legend_squares_start = right_edge - 54 - (5 * step - gap)
     less_x = legend_squares_start - 8
 
     legend_rects = []
@@ -282,32 +282,32 @@ def render_svg(calendar: dict, theme_name: str) -> str:
             )
 
     firefly_nodes = render_fireflies(rnd, 6, width, 34, 136, 40) if theme_name == "dark" else []
-    total_label = f"{total:,} contributions in the last year"
+    total_label = f"{total:,} jejak dalam setahun terakhir"
 
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="100%">',
         '  <style>@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>',
         '  <defs>',
         '    <radialGradient id="ffGlow" cx="50%" cy="50%" r="50%">',
-        '      <stop offset="0%" stop-color="#f4d58d" stop-opacity="0.85"/>',
-        '      <stop offset="50%" stop-color="#f4d58d" stop-opacity="0.22"/>',
-        '      <stop offset="100%" stop-color="#f4d58d" stop-opacity="0"/>',
+        '      <stop offset="0%" stop-color="#f5d47a" stop-opacity="0.85"/>',
+        '      <stop offset="50%" stop-color="#f5d47a" stop-opacity="0.22"/>',
+        '      <stop offset="100%" stop-color="#f5d47a" stop-opacity="0"/>',
         '    </radialGradient>',
         '  </defs>',
         f'  <rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="14" '
         f'fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-opacity="{theme["border_opacity"]}" stroke-width="1.5"/>',
-        '  <g font-family="Verdana, Geneva, \'DejaVu Sans\', -apple-system, sans-serif">',
+        '  <g font-family="Georgia, \'Times New Roman\', serif">',
         *month_labels,
         '  </g>',
         '  <g>',
         *cells,
         '  </g>',
         *firefly_nodes,
-        '  <g font-family="Verdana, Geneva, \'DejaVu Sans\', -apple-system, sans-serif" font-size="10.5">',
+        '  <g font-family="Georgia, \'Times New Roman\', serif" font-size="11">',
         f'    <text x="{origin_x:.1f}" y="155" fill="{theme["total_text"]}" font-weight="600">{escape(total_label)}</text>',
-        f'    <text x="{less_x:.1f}" y="155" fill="{theme["legend_text"]}" text-anchor="end">Less</text>',
+        f'    <text x="{less_x:.1f}" y="155" fill="{theme["legend_text"]}" text-anchor="end">Sunyi</text>',
         *legend_rects,
-        f'    <text x="{more_x:.1f}" y="155" fill="{theme["legend_text"]}" text-anchor="end">More</text>',
+        f'    <text x="{more_x:.1f}" y="155" fill="{theme["legend_text"]}" text-anchor="end">Membara</text>',
         '  </g>',
         '</svg>',
     ]
@@ -336,7 +336,7 @@ def main() -> int:
     os.makedirs(args.out_dir, exist_ok=True)
     for variant in ("dark", "light"):
         svg_content = render_svg(calendar, variant)
-        out_path = os.path.join(args.out_dir, f"forest-contrib-{variant}.svg")
+        out_path = os.path.join(args.out_dir, f"fantasy-contrib-{variant}.svg")
         with open(out_path, "w", encoding="utf-8") as fh:
             fh.write(svg_content)
 

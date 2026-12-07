@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 305" width="100%" height="100%">
+  <rect x="0.75" y="0.75" width="878.5" height="303.5" rx="14" fill="#f8f1e3" stroke="#8c5828" stroke-opacity="0.42" stroke-width="1.5"/>
+  <rect x="10" y="10" width="860" height="285" rx="9" fill="none" stroke="#8c5828" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Principle I -->
+  <text x="36" y="48" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#8c5828">I. Mengingat yang Telah Dilupakan</text>
+  <text x="36" y="74" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#231c15">Ketika sebuah kerajaan runtuh dan sejarahnya lenyap menjadi abu, sang penyihir menyimpan</text>
+  <text x="36" y="96" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#231c15">potongan kisahnya di lembaran kitab agar nama dan perjuangan mereka tetap hidup.</text>
+  <line x1="36" y1="116" x2="844" y2="116" stroke="#8c5828" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- Principle II -->
+  <text x="36" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#8c5828">II. Berjalan Tanpa Meninggalkan Luka</text>
+  <text x="36" y="172" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#231c15">Sihir kuno mampu membelah gunung dan meredam badai, namun ribuan tahun mengajarkannya</text>
+  <text x="36" y="194" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#231c15">bahwa keajaiban terbesar selalu hadir dalam keheningan yang menjaga, bukan menghancurkan.</text>
+  <line x1="36" y1="214" x2="844" y2="214" stroke="#8c5828" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- Principle III -->
+  <text x="36" y="244" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#8c5828">III. Menyambut Setiap Fajar Baru</text>
+  <text x="36" y="270" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#231c15">Meski telah menyaksikan seribu musim berganti, ia tak pernah berhenti kagum pada desa kecil</text>
+  <text x="36" y="292" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" fill="#231c15">yang baru tumbuh, bilah pedang yang baru ditempa, atau bintang jatuh di langit utara.</text>
+</svg>
