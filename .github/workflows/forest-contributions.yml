@@ -1,4 +1,4 @@
-name: generate zen sakura contribution graph
+name: generate lo-fi forest contribution graph
 
 on:
   schedule:
@@ -20,8 +20,8 @@ jobs:
       - name: checkout repository
         uses: actions/checkout@v4
 
-      - name: generate zen contribution graph SVGs
-        run: python3 .github/scripts/generate_zen_contrib.py --user "${{ github.repository_owner }}" --out-dir dist
+      - name: generate forest contribution graph SVGs
+        run: python3 .github/scripts/generate_forest_contrib.py --user "${{ github.repository_owner }}" --out-dir dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

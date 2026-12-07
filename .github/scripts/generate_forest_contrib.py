@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Zen Night / Sakura GitHub contribution graph SVGs (dark & light)."""
+"""Generate Lo-fi Forest Night GitHub contribution graph SVGs (dark & light)."""
 
 import argparse
 import datetime
@@ -39,24 +39,30 @@ LEVEL_MAP = {
     "FOURTH_QUARTILE": 4,
 }
 
+PLANT_HEIGHTS = [0.0, 4.0, 6.5, 9.0, 11.0]
+
 THEMES = {
     "dark": {
-        "bg": "#111428",
-        "border": "#f9a8d4",
-        "border_opacity": "0.22",
-        "levels": ["#1b203b", "#4c1d3d", "#831843", "#db2777", "#f9a8d4"],
-        "month_text": "#a5b4fc",
-        "total_text": "#fbcfe8",
-        "legend_text": "#a5b4fc",
+        "bg": "#0f1a14",
+        "border": "#7fb77e",
+        "border_opacity": "0.28",
+        "soil": "#16241c",
+        "levels": ["#16241c", "#2d5a41", "#4f8c66", "#7fb77e", "#b7e4c7"],
+        "bud": "#f4d58d",
+        "month_text": "#7fb77e",
+        "total_text": "#e8dcc4",
+        "legend_text": "#7fb77e",
     },
     "light": {
-        "bg": "#f8fafc",
-        "border": "#f9a8d4",
+        "bg": "#f8faf8",
+        "border": "#52b788",
         "border_opacity": "0.55",
-        "levels": ["#ebedf0", "#fce7f3", "#f9a8d4", "#ec4899", "#be185d"],
-        "month_text": "#64748b",
-        "total_text": "#9d174d",
-        "legend_text": "#64748b",
+        "soil": "#e8efe9",
+        "levels": ["#e8efe9", "#b7e4c7", "#74c69d", "#40916c", "#1b4332"],
+        "bud": "#d97706",
+        "month_text": "#52796f",
+        "total_text": "#1b4332",
+        "legend_text": "#52796f",
     },
 }
 
@@ -64,6 +70,17 @@ MONTH_ABBR = [
     "Jan", "Feb", "Mar", "Apr", "May", "Jun",
     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ]
+
+
+class LCG:
+    """Deterministic pseudo-random generator for reproducible SVG animations."""
+
+    def __init__(self, seed: int) -> None:
+        self.state = seed & 0xFFFFFFFF
+
+    def next(self) -> float:
+        self.state = (self.state * 1664525 + 1013904223) & 0xFFFFFFFF
+        return self.state / 4294967296.0
 
 
 def fetch_calendar(username: str, token: str) -> dict:
@@ -78,7 +95,7 @@ def fetch_calendar(username: str, token: str) -> dict:
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "zen-contrib-svg-generator",
+            "User-Agent": "forest-contrib-svg-generator",
         },
         method="POST",
     )
@@ -142,6 +159,37 @@ def build_demo_calendar() -> dict:
     return {"totalContributions": total, "weeks": weeks}
 
 
+def render_fireflies(rnd: LCG, count: int, width: int, y_min: int, y_max: int, pad_x: int) -> list:
+    nodes = []
+    for _ in range(count):
+        x = round(pad_x + rnd.next() * (width - pad_x * 2), 1)
+        y = round(y_min + rnd.next() * (y_max - y_min), 1)
+        dx1 = round((rnd.next() - 0.5) * 42, 1)
+        dy1 = round((rnd.next() - 0.5) * 26, 1)
+        dx2 = round((rnd.next() - 0.5) * 42, 1)
+        dy2 = round((rnd.next() - 0.5) * 26, 1)
+        dur_move = round(8 + rnd.next() * 9, 1)
+        dur_pulse = round(2.4 + rnd.next() * 3.4, 1)
+        begin = round(-rnd.next() * 8, 1)
+        r = round(1.3 + rnd.next() * 1.1, 1)
+        r_glow = round(r * 3.6, 1)
+        nodes.append(
+            f'  <g transform="translate({x},{y})">\n'
+            f'    <g>\n'
+            f'      <animateTransform attributeName="transform" type="translate" '
+            f'values="0,0;{dx1},{dy1};{dx2},{dy2};0,0" dur="{dur_move}s" begin="{begin}s" repeatCount="indefinite"/>\n'
+            f'      <circle r="{r_glow}" fill="url(#ffGlow)">'
+            f'<animate attributeName="opacity" values="0.15;0.95;0.2;0.85;0.15" dur="{dur_pulse}s" begin="{begin}s" repeatCount="indefinite"/>'
+            f'</circle>\n'
+            f'      <circle r="{r}" fill="#fde68a">'
+            f'<animate attributeName="opacity" values="0.3;1;0.35;1;0.3" dur="{dur_pulse}s" begin="{begin}s" repeatCount="indefinite"/>'
+            f'</circle>\n'
+            f'    </g>\n'
+            f'  </g>'
+        )
+    return nodes
+
+
 def render_svg(calendar: dict, theme_name: str) -> str:
     theme = THEMES[theme_name]
     weeks = calendar.get("weeks", [])[-53:]
@@ -155,6 +203,8 @@ def render_svg(calendar: dict, theme_name: str) -> str:
     grid_w = max(1, len(weeks)) * step - gap
     origin_x = (width - grid_w) / 2.0
     origin_y = 40
+
+    rnd = LCG(55)
 
     month_labels = []
     last_month = None
@@ -176,7 +226,7 @@ def render_svg(calendar: dict, theme_name: str) -> str:
                     last_label_x = x
                 last_month = month_num
 
-    rects = []
+    cells = []
     for w_idx, week in enumerate(weeks):
         x = origin_x + w_idx * step
         for day in week.get("contributionDays") or []:
@@ -184,13 +234,31 @@ def render_svg(calendar: dict, theme_name: str) -> str:
             y = origin_y + d_idx * step
             lvl_key = day.get("contributionLevel", "NONE")
             lvl = LEVEL_MAP.get(lvl_key, 0)
-            fill = theme["levels"][lvl]
             cnt = int(day.get("contributionCount", 0))
             date_str = escape(str(day.get("date", "")))
-            rects.append(
-                f'    <rect x="{x:.1f}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}">'
-                f'<title>{cnt} contributions on {date_str}</title></rect>'
-            )
+            if lvl == 0:
+                cells.append(
+                    f'    <rect x="{x:.1f}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{theme["soil"]}">'
+                    f'<title>{cnt} contributions on {date_str}</title></rect>'
+                )
+            else:
+                plant_h = PLANT_HEIGHTS[lvl]
+                py = y + cell - plant_h
+                bud = ""
+                if lvl == 4:
+                    dur = round(2.4 + rnd.next() * 2.5, 1)
+                    begin = round(-rnd.next() * 4, 1)
+                    bud = (
+                        f'<circle cx="{x + cell / 2:.1f}" cy="{y + 2.2:.1f}" r="1.8" fill="{theme["bud"]}">'
+                        f'<animate attributeName="opacity" values="0.5;1;0.5" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/>'
+                        f'</circle>'
+                    )
+                cells.append(
+                    f'    <g><title>{cnt} contributions on {date_str}</title>'
+                    f'<rect x="{x:.1f}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{theme["soil"]}"/>'
+                    f'<rect x="{x:.1f}" y="{py:.1f}" width="{cell}" height="{plant_h:g}" rx="2.5" fill="{theme["levels"][lvl]}"/>'
+                    f'{bud}</g>'
+                )
 
     right_edge = origin_x + grid_w
     more_x = right_edge
@@ -200,22 +268,41 @@ def render_svg(calendar: dict, theme_name: str) -> str:
     legend_rects = []
     for i, color in enumerate(theme["levels"]):
         lx = legend_squares_start + i * step
-        legend_rects.append(
-            f'    <rect x="{lx:.1f}" y="146" width="{cell}" height="{cell}" rx="2.5" fill="{color}"/>'
-        )
+        if i == 0:
+            legend_rects.append(
+                f'    <rect x="{lx:.1f}" y="146" width="{cell}" height="{cell}" rx="2.5" fill="{theme["soil"]}"/>'
+            )
+        else:
+            plant_h = PLANT_HEIGHTS[i]
+            ly = 146 + cell - plant_h
+            bud = f'<circle cx="{lx + cell / 2:.1f}" cy="148.2" r="1.6" fill="{theme["bud"]}"/>' if i == 4 else ""
+            legend_rects.append(
+                f'    <rect x="{lx:.1f}" y="146" width="{cell}" height="{cell}" rx="2.5" fill="{theme["soil"]}"/>'
+                f'<rect x="{lx:.1f}" y="{ly:.1f}" width="{cell}" height="{plant_h:g}" rx="2.5" fill="{color}"/>{bud}'
+            )
 
+    firefly_nodes = render_fireflies(rnd, 6, width, 34, 136, 40) if theme_name == "dark" else []
     total_label = f"{total:,} contributions in the last year"
 
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="100%">',
+        '  <style>@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>',
+        '  <defs>',
+        '    <radialGradient id="ffGlow" cx="50%" cy="50%" r="50%">',
+        '      <stop offset="0%" stop-color="#f4d58d" stop-opacity="0.85"/>',
+        '      <stop offset="50%" stop-color="#f4d58d" stop-opacity="0.22"/>',
+        '      <stop offset="100%" stop-color="#f4d58d" stop-opacity="0"/>',
+        '    </radialGradient>',
+        '  </defs>',
         f'  <rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="14" '
         f'fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-opacity="{theme["border_opacity"]}" stroke-width="1.5"/>',
         '  <g font-family="Verdana, Geneva, \'DejaVu Sans\', -apple-system, sans-serif">',
         *month_labels,
         '  </g>',
         '  <g>',
-        *rects,
+        *cells,
         '  </g>',
+        *firefly_nodes,
         '  <g font-family="Verdana, Geneva, \'DejaVu Sans\', -apple-system, sans-serif" font-size="10.5">',
         f'    <text x="{origin_x:.1f}" y="155" fill="{theme["total_text"]}" font-weight="600">{escape(total_label)}</text>',
         f'    <text x="{less_x:.1f}" y="155" fill="{theme["legend_text"]}" text-anchor="end">Less</text>',
@@ -228,7 +315,7 @@ def render_svg(calendar: dict, theme_name: str) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate Zen Night / Sakura contribution graph SVGs.")
+    parser = argparse.ArgumentParser(description="Generate Lo-fi Forest Night contribution graph SVGs.")
     parser.add_argument("--user", help="GitHub username to fetch contributions for.")
     parser.add_argument("--out-dir", default="dist", help="Output directory (default: dist).")
     parser.add_argument("--demo", action="store_true", help="Generate deterministic sample data without network/token.")
@@ -249,7 +336,7 @@ def main() -> int:
     os.makedirs(args.out_dir, exist_ok=True)
     for variant in ("dark", "light"):
         svg_content = render_svg(calendar, variant)
-        out_path = os.path.join(args.out_dir, f"zen-contrib-{variant}.svg")
+        out_path = os.path.join(args.out_dir, f"forest-contrib-{variant}.svg")
         with open(out_path, "w", encoding="utf-8") as fh:
             fh.write(svg_content)
 
