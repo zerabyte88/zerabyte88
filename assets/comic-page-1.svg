@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 486" width="100%" height="100%">
+  <style>@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+  <defs>
+    <!-- Panel 1 Dawn Kingdom Sky -->
+    <linearGradient id="p1Sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c1b3d"/>
+      <stop offset="55%" stop-color="#8b3a3a"/>
+      <stop offset="100%" stop-color="#e59a4b"/>
+    </linearGradient>
+    <!-- Panel 2 Ruins Rain/Autumn Sky -->
+    <linearGradient id="p2Sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141824"/>
+      <stop offset="65%" stop-color="#262c3d"/>
+      <stop offset="100%" stop-color="#3c3a46"/>
+    </linearGradient>
+    <!-- Panel 3 Night Road Sky -->
+    <linearGradient id="p3Sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090814"/>
+      <stop offset="60%" stop-color="#161229"/>
+      <stop offset="100%" stop-color="#251d3a"/>
+    </linearGradient>
+    <radialGradient id="p3FireGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#f97316" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p3Mist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="clipP1"><rect x="14" y="34" width="538" height="212" rx="4"/></clipPath>
+    <clipPath id="clipP2"><rect x="564" y="34" width="342" height="212" rx="4"/></clipPath>
+    <clipPath id="clipP3"><rect x="14" y="258" width="892" height="214" rx="4"/></clipPath>
+  </defs>
+
+  <!-- Comic Page Gutter Background -->
+  <rect x="0" y="0" width="920" height="486" rx="12" fill="#0d0b12"/>
+
+  <!-- Page Header Strip -->
+  <text x="18" y="23" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="700" letter-spacing="3.5" fill="#d9b46c">
+    BABAK I · KERAJAAN YANG RUNTUH
+  </text>
+  <text x="902" y="23" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="2" fill="#bfb29f">
+    HALAMAN 01
+  </text>
+
+  <!-- ======================================================= -->
+  <!-- PANEL 1: THE GOLDEN KINGDOM 1,000 YEARS AGO             -->
+  <!-- ======================================================= -->
+  <g clip-path="url(#clipP1)">
+    <rect x="14" y="34" width="538" height="212" fill="url(#p1Sky)"/>
+    <!-- Rising Sun Halo -->
+    <circle cx="390" cy="184" r="72" fill="#fef3c7" opacity="0.32"/>
+    <circle cx="390" cy="184" r="42" fill="#fde68a" opacity="0.72"/>
+
+    <!-- Distant Hills -->
+    <path d="M14 205 Q 150 155 310 185 T 552 175 L 552 246 L 14 246 Z" fill="#3a1f2d"/>
+
+    <!-- Grand Castle Silhouette -->
+    <g fill="#1d111c">
+      <rect x="278" y="128" width="136" height="84"/>
+      <rect x="248" y="142" width="32" height="70"/>
+      <rect x="412" y="138" width="34" height="74"/>
+      <rect x="330" y="96" width="32" height="36"/>
+      <polygon points="244,142 264,108 284,142"/>
+      <polygon points="325,96 346,56 367,96"/>
+      <polygon points="408,138 429,102 450,138"/>
+    </g>
+
+    <!-- Animated Waving Kingdom Banners -->
+    <g>
+      <line x1="264" y1="108" x2="264" y2="88" stroke="#f5d47a" stroke-width="1.5"/>
+      <path fill="#b91c1c">
+        <animate attributeName="d"
+          values="M 264 89 Q 275 85 286 91 L 282 99 Q 273 95 264 98 Z;
+                  M 264 89 Q 276 94 287 88 L 283 96 Q 274 100 264 98 Z;
+                  M 264 89 Q 275 85 286 91 L 282 99 Q 273 95 264 98 Z"
+          dur="2.2s" repeatCount="indefinite"/>
+      </path>
+      <line x1="346" y1="56" x2="346" y2="38" stroke="#f5d47a" stroke-width="1.6"/>
+      <path fill="#d97706">
+        <animate attributeName="d"
+          values="M 346 39 Q 360 35 374 42 L 369 50 Q 358 45 346 49 Z;
+                  M 346 39 Q 361 45 375 38 L 370 46 Q 359 51 346 49 Z;
+                  M 346 39 Q 360 35 374 42 L 369 50 Q 358 45 346 49 Z"
+          dur="1.9s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- Foreground Knights Silhouettes with Raised Swords -->
+    <path d="M14 214 Q 160 198 320 218 T 552 210 L 552 246 L 14 246 Z" fill="#120b14"/>
+    <g fill="#120b14" stroke="#f5d47a" stroke-opacity="0.35" stroke-width="0.9">
+      <!-- Knight 1 -->
+      <path d="M84 222 L92 178 L108 178 L116 222 Z"/>
+      <circle cx="100" cy="168" r="8"/>
+      <line x1="114" y1="184" x2="132" y2="144" stroke="#fef3c7" stroke-width="2.2"/>
+      <!-- Knight 2 -->
+      <path d="M150 226 L156 188 L170 188 L176 226 Z"/>
+      <circle cx="163" cy="179" r="7"/>
+      <line x1="175" y1="192" x2="190" y2="156" stroke="#fef3c7" stroke-width="2"/>
+    </g>
+
+    <!-- Comic Caption Boxes -->
+    <rect x="24" y="44" width="310" height="44" rx="3" fill="#f5e6c8" stroke="#0d0b12" stroke-width="2"/>
+    <text x="36" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="700" fill="#1c140d">Seribu tahun silam, kerajaan itu berdiri</text>
+    <text x="36" y="79" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="700" fill="#1c140d">megah di puncak utara.</text>
+
+    <rect x="166" y="206" width="376" height="30" rx="3" fill="#f5e6c8" stroke="#0d0b12" stroke-width="2"/>
+    <text x="354" y="225" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="700" fill="#1c140d">
+      Pedang ditempa, sumpah diucapkan, nama diukir di batu.
+    </text>
+  </g>
+  <rect x="14" y="34" width="538" height="212" rx="4" fill="none" stroke="#d9b46c" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- ======================================================= -->
+  <!-- PANEL 2: PASSAGE OF TIME (RUSTED SWORD & DRIFTING ASH)  -->
+  <!-- ======================================================= -->
+  <g clip-path="url(#clipP2)">
+    <rect x="564" y="34" width="342" height="212" fill="url(#p2Sky)"/>
+
+    <!-- Cracked Ruined Pillar -->
+    <path d="M810 112 L848 118 L854 246 L802 246 Z" fill="#1d202b"/>
+    <!-- Mossy Ground Mound -->
+    <path d="M564 206 Q 680 184 790 202 T 906 198 L 906 246 L 564 246 Z" fill="#171922"/>
+    <ellipse cx="732" cy="202" rx="48" ry="10" fill="#2c3a2f" opacity="0.7"/>
+
+    <!-- Rusted Sword Planted in Stone -->
+    <g transform="translate(732,162) rotate(-12)">
+      <!-- Blade -->
+      <polygon points="-5,-26 5,-26 4,44 -4,44" fill="#64748b" stroke="#334155" stroke-width="1"/>
+      <path d="M -3 6 L 3 12 L -2 24" fill="none" stroke="#92400e" stroke-width="2" opacity="0.75"/>
+      <!-- Crossguard -->
+      <rect x="-20" y="-32" width="40" height="7" rx="2" fill="#78350f"/>
+      <!-- Hilt & Pommel -->
+      <rect x="-3.5" y="-54" width="7" height="22" fill="#451a03"/>
+      <circle cx="0" cy="-57" r="5.5" fill="#92400e"/>
+    </g>
+
+    <!-- Drifting Autumn Leaves / Time Ash -->
+    <ellipse cx="600" cy="70" rx="5" ry="2.4" fill="#d97706" opacity="0">
+      <animateTransform attributeName="transform" type="translate" values="0,0;110,65;240,140" dur="5.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.9;0.75;0" dur="5.2s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="660" cy="48" rx="4.5" ry="2" fill="#f5d47a" opacity="0">
+      <animateTransform attributeName="transform" type="translate" values="0,0;95,78;200,155" dur="6.4s" begin="-2.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.85;0.7;0" dur="6.4s" begin="-2.1s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="580" cy="128" rx="4" ry="2" fill="#94a3b8" opacity="0">
+      <animateTransform attributeName="transform" type="translate" values="0,0;120,45;250,95" dur="4.8s" begin="-3.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.75;0.6;0" dur="4.8s" begin="-3.4s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Comic SFX -->
+    <text x="612" y="168" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="16" font-weight="700" fill="#cbd5e1" opacity="0.55" transform="rotate(-14 612 168)">
+      wush...
+    </text>
+
+    <!-- Caption Box -->
+    <rect x="574" y="44" width="322" height="44" rx="3" fill="#f5e6c8" stroke="#0d0b12" stroke-width="2"/>
+    <text x="586" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-weight="700" fill="#1c140d">Namun abad demi abad berlalu. Raja berganti,</text>
+    <text x="586" y="79" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-weight="700" fill="#1c140d">dan benteng megah berubah menjadi debu.</text>
+  </g>
+  <rect x="564" y="34" width="342" height="212" rx="4" fill="none" stroke="#d9b46c" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- ======================================================= -->
+  <!-- PANEL 3: WIDE SHOT - NAMELESS MAGE ON MISTY ROAD        -->
+  <!-- ======================================================= -->
+  <g clip-path="url(#clipP3)">
+    <rect x="14" y="258" width="892" height="214" fill="url(#p3Sky)"/>
+
+    <!-- Stars -->
+    <circle cx="140" cy="288" r="1.1" fill="#fef3c7"/>
+    <circle cx="330" cy="278" r="1.2" fill="#ffffff"><animate attributeName="opacity" values="0.3;1;0.3" dur="3.5s" repeatCount="indefinite"/></circle>
+    <circle cx="620" cy="284" r="1.2" fill="#fde68a"/>
+    <circle cx="810" cy="296" r="1.1" fill="#ffffff"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="4.2s" repeatCount="indefinite"/></circle>
+
+    <!-- Broken Stone Archway (Right Background) -->
+    <g fill="#120e1e">
+      <rect x="742" y="318" width="22" height="128"/>
+      <rect x="836" y="330" width="22" height="116"/>
+      <path d="M742 322 Q 790 294 848 332 L 840 342 Q 790 310 754 334 Z"/>
+    </g>
+
+    <!-- Rolling Hills & Winding Cobble Road -->
+    <path d="M14 402 Q 260 374 520 400 T 906 392 L 906 472 L 14 472 Z" fill="#0d0a16"/>
+    <path d="M14 446 Q 280 426 520 434 T 906 420 L 906 472 L 14 472 Z" fill="#171324"/>
+
+    <!-- Drifting Night Mist -->
+    <ellipse cx="450" cy="410" rx="340" ry="22" fill="url(#p3Mist)">
+      <animateTransform attributeName="transform" type="translate" values="-55,0;65,0;-55,0" dur="18s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- THE NAMELESS MAGE WALKING WITH BURNING STAFF -->
+    <g transform="translate(362,334)">
+      <!-- Cloak fluttering behind him -->
+      <path fill="#09070f" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1">
+        <animate attributeName="d"
+          values="M 10 26 C -2 50, -26 78, -42 98 C -14 100, 14 98, 34 104 C 28 74, 25 48, 22 26 Z;
+                  M 10 26 C -4 52, -34 72, -50 90 C -18 96, 12 98, 34 104 C 29 72, 26 48, 22 26 Z;
+                  M 10 26 C -2 50, -26 78, -42 98 C -14 100, 14 98, 34 104 C 28 74, 25 48, 22 26 Z"
+          dur="2.8s" repeatCount="indefinite"/>
+      </path>
+      <!-- Hood -->
+      <path d="M 6 24 C 4 8, 16 -2, 27 2 C 36 5, 38 16, 32 26 Z" fill="#0b0813" stroke="#d9b46c" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="26" cy="14" r="1.4" fill="#fef08a"/>
+      <!-- Staff -->
+      <line x1="48" y1="-6" x2="42" y2="106" stroke="#6b4226" stroke-width="3.6" stroke-linecap="round"/>
+
+      <!-- Animated Staff Flame & Warm Light -->
+      <g transform="translate(48,-10)">
+        <circle r="54" fill="url(#p3FireGlow)">
+          <animate attributeName="r" values="46;60;50;58;46" dur="1.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.7;1;0.8;0.95;0.7" dur="1.5s" repeatCount="indefinite"/>
+        </circle>
+        <path fill="#ea580c">
+          <animate attributeName="d"
+            values="M 0 -26 C 9 -16, 11 -5, 7 4 C 3 8, -3 8, -7 4 C -11 -5, -9 -16, 0 -26 Z;
+                    M 3 -31 C 10 -18, 12 -4, 7 4 C 3 8, -3 8, -7 4 C -10 -7, -10 -18, 3 -31 Z;
+                    M -2 -28 C 8 -18, 10 -6, 7 4 C 3 8, -3 8, -7 4 C -12 -4, -9 -16, -2 -28 Z;
+                    M 0 -26 C 9 -16, 11 -5, 7 4 C 3 8, -3 8, -7 4 C -11 -5, -9 -16, 0 -26 Z"
+            dur="0.72s" repeatCount="indefinite"/>
+        </path>
+        <path fill="#fef08a">
+          <animate attributeName="d"
+            values="M 0 -14 C 4 -8, 5 -1, 3 3 C 1 5, -1 5, -3 3 C -5 -1, -4 -8, 0 -14 Z;
+                    M -1 -17 C 4 -9, 5 -1, 3 3 C 1 5, -1 5, -3 3 C -5 -2, -4 -10, -1 -17 Z;
+                    M 0 -14 C 4 -8, 5 -1, 3 3 C 1 5, -1 5, -3 3 C -5 -1, -4 -8, 0 -14 Z"
+            dur="0.54s" repeatCount="indefinite"/>
+        </path>
+        <!-- Tiny rising sparks -->
+        <circle cx="-2" cy="-12" r="1.4" fill="#fef08a" opacity="0">
+          <animateTransform attributeName="transform" type="translate" values="0,0;-8,-28;-16,-52" dur="2.1s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;0" dur="2.1s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="3" cy="-10" r="1.3" fill="#fb923c" opacity="0">
+          <animateTransform attributeName="transform" type="translate" values="0,0;10,-24;16,-48" dur="2.5s" begin="-1.1s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;0" dur="2.5s" begin="-1.1s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+    </g>
+
+    <!-- Left Narration Box -->
+    <rect x="26" y="270" width="318" height="44" rx="3" fill="#f5e6c8" stroke="#0d0b12" stroke-width="2"/>
+    <text x="38" y="288" font-family="Georgia, 'Times New Roman', serif" font-size="10.8" font-weight="700" fill="#1c140d">Semua yang pernah memanggil nama aslinya</text>
+    <text x="38" y="305" font-family="Georgia, 'Times New Roman', serif" font-size="10.8" font-weight="700" fill="#1c140d">telah lama kembali ke tanah.</text>
+
+    <!-- Comic Speech Bubble from the Mage -->
+    <g>
+      <path d="M 454 282 L 732 282 Q 748 282 748 298 L 748 334 Q 748 350 732 350 L 492 350 L 464 366 L 474 350 L 454 350 Q 438 350 438 334 L 438 298 Q 438 282 454 282 Z"
+            fill="#fffdf7" stroke="#0d0b12" stroke-width="2.4"/>
+      <text x="593" y="311" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.8" font-weight="700" fill="#141118">
+        "Namaku? Angin utara sudah lama
+      </text>
+      <text x="593" y="331" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.8" font-weight="700" fill="#141118">
+        menyimpannya untukku."
+      </text>
+    </g>
+  </g>
+  <rect x="14" y="258" width="892" height="214" rx="4" fill="none" stroke="#d9b46c" stroke-opacity="0.55" stroke-width="2"/>
+</svg>

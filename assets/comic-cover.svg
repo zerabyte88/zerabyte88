@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="100%">
+  <style>@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+  <defs>
+    <linearGradient id="cSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090814"/>
+      <stop offset="48%" stop-color="#19132c"/>
+      <stop offset="82%" stop-color="#3a1c36"/>
+      <stop offset="100%" stop-color="#6b2934"/>
+    </linearGradient>
+    <radialGradient id="cMoonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#19132c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cFireGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#f97316" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#dc2626" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cTitleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="55%" stop-color="#f5d47a"/>
+      <stop offset="100%" stop-color="#c97a36"/>
+    </linearGradient>
+    <linearGradient id="cShimmer" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="220" y2="0">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#fffbeb" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-240 0;-240 0;1160 0" keyTimes="0;0.48;1" dur="7.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <pattern id="halftone" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#f5d47a" opacity="0.09"/>
+    </pattern>
+    <clipPath id="coverFrame"><rect x="10" y="10" width="900" height="410" rx="8"/></clipPath>
+  </defs>
+
+  <!-- Outer Graphic Novel Page Border -->
+  <rect x="0" y="0" width="920" height="430" rx="12" fill="#0d0b12"/>
+
+  <g clip-path="url(#coverFrame)">
+    <!-- Dramatic Fantasy Sky -->
+    <rect x="10" y="10" width="900" height="410" fill="url(#cSky)"/>
+    <rect x="10" y="10" width="900" height="170" fill="url(#halftone)"/>
+
+    <!-- Twinkling Stars -->
+    <circle cx="88" cy="48" r="1.4" fill="#fef3c7"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="198" cy="76" r="1.1" fill="#fde68a"/>
+    <circle cx="342" cy="44" r="1.5" fill="#ffffff"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="4.1s" repeatCount="indefinite"/></circle>
+    <circle cx="486" cy="68" r="1.2" fill="#fef3c7"/>
+    <circle cx="604" cy="36" r="1.5" fill="#fde68a"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="2.9s" repeatCount="indefinite"/></circle>
+    <circle cx="848" cy="62" r="1.3" fill="#ffffff"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.8s" repeatCount="indefinite"/></circle>
+
+    <!-- Shooting Star -->
+    <line x1="420" y1="26" x2="492" y2="62" stroke="#fef08a" stroke-width="2" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.68;0.74;0.82;1" dur="8s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="-40,-20;95,46" dur="8s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- Giant Moon & Rotating Arcane Rune Ring -->
+    <g transform="translate(720,148)">
+      <circle r="118" fill="url(#cMoonGlow)"/>
+      <g opacity="0.38">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="44s" repeatCount="indefinite"/>
+        <circle r="86" fill="none" stroke="#f5d47a" stroke-width="1.3" stroke-dasharray="7 5"/>
+        <circle r="72" fill="none" stroke="#f97316" stroke-width="0.9" stroke-dasharray="3 6"/>
+        <polygon points="0,-72 62.3,36 -62.3,36" fill="none" stroke="#f5d47a" stroke-width="0.9"/>
+        <polygon points="0,72 62.3,-36 -62.3,-36" fill="none" stroke="#f5d47a" stroke-width="0.9"/>
+      </g>
+      <circle r="48" fill="#fef3c7"/>
+      <circle cx="14" cy="-10" r="42" fill="#1e1530" opacity="0.14"/>
+    </g>
+
+    <!-- Distant Mountain Silhouettes -->
+    <path d="M10 340 L120 260 L250 310 L405 245 L555 300 L700 240 L840 285 L910 250 L910 420 L10 420 Z" fill="#171124"/>
+
+    <!-- Ruined Kingdom Citadel on Right Cliff -->
+    <g fill="#0e0a16" stroke="#c97a36" stroke-opacity="0.22" stroke-width="1">
+      <path d="M620 420 L655 295 L830 295 L885 420 Z" stroke="none"/>
+      <rect x="698" y="216" width="74" height="82"/>
+      <rect x="670" y="232" width="28" height="66"/>
+      <rect x="772" y="226" width="30" height="72"/>
+      <polygon points="666,232 684,196 702,232"/>
+      <polygon points="718,216 735,172 752,216"/>
+      <polygon points="768,226 787,188 806,226"/>
+      <!-- Warm Castle Windows -->
+      <g fill="#f5d47a" stroke="none" opacity="0.72">
+        <rect x="731" y="236" width="7" height="12" rx="3.5"/>
+        <rect x="712" y="256" width="6" height="10" rx="3"/>
+        <rect x="748" y="256" width="6" height="10" rx="3"/>
+        <rect x="681" y="250" width="5" height="9" rx="2.5"/>
+        <rect x="784" y="246" width="5" height="9" rx="2.5"/>
+      </g>
+    </g>
+
+    <!-- Foreground Rocky Cliff (Left) -->
+    <path d="M10 318 L120 302 L262 332 L380 398 L540 420 L10 420 Z" fill="#09070f"/>
+    <path d="M10 320 L120 304 L260 334" fill="none" stroke="#f97316" stroke-opacity="0.35" stroke-width="1.5"/>
+
+    <!-- THE NAMELESS MAGE (Heroic Foreground Left with Animated Cloak & Fire Staff!) -->
+    <g transform="translate(135,168)">
+      <!-- Billowing Cloak in the Wind -->
+      <path fill="#0b0813" stroke="#f59e0b" stroke-opacity="0.3" stroke-width="1.2">
+        <animate attributeName="d"
+          values="M 18 42 C 2 76, -34 116, -68 144 C -26 146, 26 144, 62 152 C 50 112, 46 76, 40 42 Z;
+                  M 18 42 C 0 78, -44 106, -80 132 C -32 140, 22 142, 62 152 C 52 110, 48 74, 40 42 Z;
+                  M 18 42 C 6 74, -26 122, -60 150 C -20 148, 28 146, 62 152 C 48 114, 44 78, 40 42 Z;
+                  M 18 42 C 2 76, -34 116, -68 144 C -26 146, 26 144, 62 152 C 50 112, 46 76, 40 42 Z"
+          dur="3.4s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- Mage Torso & Shoulder Mantle -->
+      <path d="M 10 44 C 22 36, 46 38, 60 56 L 78 72 L 72 82 L 46 70 L 44 148 L 12 148 Z" fill="#110c1c" stroke="#d9b46c" stroke-opacity="0.28" stroke-width="1"/>
+
+      <!-- Deep Hood -->
+      <path d="M 8 42 C 4 18, 20 2, 38 6 C 52 10, 56 26, 48 44 C 38 48, 18 48, 8 42 Z" fill="#0d0917" stroke="#d9b46c" stroke-opacity="0.32" stroke-width="1.2"/>
+      <!-- Shadowed Face & Glowing Arcane Eyes -->
+      <path d="M 24 22 C 34 18, 45 22, 44 36 C 36 40, 26 38, 24 22 Z" fill="#050408"/>
+      <ellipse cx="34" cy="28" rx="2.6" ry="1.3" fill="#fef08a">
+        <animate attributeName="opacity" values="0.75;1;0.75" dur="2.6s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="42" cy="28.5" rx="2.2" ry="1.2" fill="#fef08a">
+        <animate attributeName="opacity" values="0.75;1;0.75" dur="2.6s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- Gnarled Wooden Staff -->
+      <path d="M 88 -12 L 76 154" stroke="#5c3a21" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M 88 -12 L 76 154" stroke="#a16207" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Staff Cradle Hooks -->
+      <path d="M 76 -4 C 72 -18, 82 -30, 90 -32 C 102 -28, 106 -14, 96 -2" fill="none" stroke="#d9b46c" stroke-width="2.4" stroke-linecap="round"/>
+
+      <!-- ANIMATED FIRE ERUPTING FROM THE STAFF! -->
+      <g transform="translate(89,-24)">
+        <!-- Pulsing Fire Light Halo -->
+        <circle r="66" fill="url(#cFireGlow)">
+          <animate attributeName="r" values="58;72;62;70;58" dur="1.4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.75;1;0.82;0.96;0.75" dur="1.4s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Outer Crimson-Orange Flame -->
+        <path fill="#ea580c">
+          <animate attributeName="d"
+            values="M 0 -54 C 18 -34, 24 -12, 16 8 C 8 16, -8 16, -16 8 C -24 -12, -16 -34, 0 -54 Z;
+                    M 4 -62 C 20 -36, 26 -10, 16 8 C 8 16, -8 16, -16 8 C -22 -14, -20 -38, 4 -62 Z;
+                    M -5 -58 C 16 -38, 22 -14, 16 8 C 8 16, -8 16, -16 8 C -26 -10, -18 -34, -5 -58 Z;
+                    M 0 -54 C 18 -34, 24 -12, 16 8 C 8 16, -8 16, -16 8 C -24 -12, -16 -34, 0 -54 Z"
+            dur="0.75s" repeatCount="indefinite"/>
+        </path>
+        <!-- Mid Golden-Amber Flame -->
+        <path fill="#f59e0b">
+          <animate attributeName="d"
+            values="M 0 -40 C 12 -24, 15 -8, 10 6 C 5 12, -5 12, -10 6 C -15 -8, -11 -24, 0 -40 Z;
+                    M -3 -46 C 11 -26, 16 -6, 10 6 C 5 12, -5 12, -10 6 C -14 -10, -14 -28, -3 -46 Z;
+                    M 3 -43 C 14 -24, 14 -10, 10 6 C 5 12, -5 12, -10 6 C -16 -6, -10 -24, 3 -43 Z;
+                    M 0 -40 C 12 -24, 15 -8, 10 6 C 5 12, -5 12, -10 6 C -15 -8, -11 -24, 0 -40 Z"
+            dur="0.62s" repeatCount="indefinite"/>
+        </path>
+        <!-- Inner White-Hot Core -->
+        <path fill="#fef9c3">
+          <animate attributeName="d"
+            values="M 0 -22 C 6 -12, 7 -2, 5 5 C 2 8, -2 8, -5 5 C -7 -2, -6 -12, 0 -22 Z;
+                    M 2 -26 C 7 -14, 8 -2, 5 5 C 2 8, -2 8, -5 5 C -7 -4, -5 -14, 2 -26 Z;
+                    M 0 -22 C 6 -12, 7 -2, 5 5 C 2 8, -2 8, -5 5 C -7 -2, -6 -12, 0 -22 Z"
+            dur="0.48s" repeatCount="indefinite"/>
+        </path>
+
+        <!-- Rising Fire Embers / Sparks -->
+        <circle cx="-4" cy="-20" r="2.2" fill="#fef08a" opacity="0">
+          <animateTransform attributeName="transform" type="translate" values="0,0;-14,-44;-26,-86" dur="1.9s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;0.8;0" dur="1.9s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="6" cy="-16" r="1.8" fill="#fb923c" opacity="0">
+          <animateTransform attributeName="transform" type="translate" values="0,0;12,-38;22,-78" dur="2.3s" begin="-0.7s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;0.75;0" dur="2.3s" begin="-0.7s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="-26" r="2.4" fill="#fde047" opacity="0">
+          <animateTransform attributeName="transform" type="translate" values="0,0;4,-48;-8,-96" dur="2.1s" begin="-1.3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;0.85;0" dur="2.1s" begin="-1.3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="-8" cy="-14" r="1.6" fill="#f97316" opacity="0">
+          <animateTransform attributeName="transform" type="translate" values="0,0;-18,-36;-30,-72" dur="2.6s" begin="-1.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.95;0.7;0" dur="2.6s" begin="-1.8s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+    </g>
+
+    <!-- Comic Issue Tag (Top Left) -->
+    <g>
+      <rect x="24" y="24" width="256" height="30" rx="4" fill="#f5e6c8" stroke="#0d0b12" stroke-width="2.5"/>
+      <text x="152" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#1c140d">
+        KOMIK FANTASI · JILID I
+      </text>
+    </g>
+
+    <!-- Comic Title Block (Center-Right Hero Area) -->
+    <g transform="translate(555,172)">
+      <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" letter-spacing="4.5" fill="#f5d47a">
+        KISAH PENGELANA SERIBU TAHUN
+      </text>
+      <!-- Bold Drop Shadow -->
+      <text x="2" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="800" fill="#09070f">
+        HIKAYAT PENYIHIR
+      </text>
+      <text x="2" y="90" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="800" fill="#09070f">
+        TANPA NAMA
+      </text>
+      <!-- Main Gold-Gradient Title -->
+      <text x="0" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="800" fill="url(#cTitleGrad)" stroke="#09070f" stroke-width="1.2">
+        HIKAYAT PENYIHIR
+      </text>
+      <text x="0" y="88" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="800" fill="url(#cTitleGrad)" stroke="#09070f" stroke-width="1.2">
+        TANPA NAMA
+      </text>
+      <!-- Shimmer Sweep -->
+      <text x="0" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="800" fill="url(#cShimmer)">
+        HIKAYAT PENYIHIR
+      </text>
+      <text x="0" y="88" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="800" fill="url(#cShimmer)">
+        TANPA NAMA
+      </text>
+
+      <!-- Author Banner -->
+      <rect x="-144" y="108" width="288" height="28" rx="4" fill="#8f2428" stroke="#f5d47a" stroke-width="1.2"/>
+      <text x="0" y="126" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-weight="700" letter-spacing="2.2" fill="#fef3c7">
+        DISUSUN OLEH ZERABYTE
+      </text>
+    </g>
+
+    <!-- Bottom Narration Strip inside Cover -->
+    <rect x="248" y="366" width="644" height="36" rx="4" fill="#f5e6c8" stroke="#0d0b12" stroke-width="2.5"/>
+    <text x="570" y="388.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="11.2" font-weight="700" fill="#1c140d">
+      "Kerajaan datang dan runtuh, hanya langkah dan api tongkatnya yang tak pernah padam."
+    </text>
+  </g>
+
+  <!-- Crisp Comic Ink Border -->
+  <rect x="10" y="10" width="900" height="410" rx="8" fill="none" stroke="#d9b46c" stroke-opacity="0.65" stroke-width="2.5"/>
+</svg>

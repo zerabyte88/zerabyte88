@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 492" width="100%" height="100%">
+  <style>@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+  <defs>
+    <!-- Panel 1 Stormy Ruin Sky -->
+    <linearGradient id="m1Sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090714"/>
+      <stop offset="55%" stop-color="#1d1333"/>
+      <stop offset="100%" stop-color="#451a2b"/>
+    </linearGradient>
+    <radialGradient id="m1Blast" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.98"/>
+      <stop offset="30%" stop-color="#fb923c" stop-opacity="0.65"/>
+      <stop offset="65%" stop-color="#dc2626" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Panel 2 Sepia Flashback -->
+    <linearGradient id="m2Sepia" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c2118"/>
+      <stop offset="65%" stop-color="#473322"/>
+      <stop offset="100%" stop-color="#241911"/>
+    </linearGradient>
+    <radialGradient id="m2Camp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#ea580c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Panel 3 Grimoire Desk -->
+    <linearGradient id="m3Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#110e1a"/>
+      <stop offset="100%" stop-color="#1e1726"/>
+    </linearGradient>
+
+    <clipPath id="clipM1"><rect x="14" y="34" width="430" height="444" rx="4"/></clipPath>
+    <clipPath id="clipM2"><rect x="456" y="34" width="450" height="216" rx="4"/></clipPath>
+    <clipPath id="clipM3"><rect x="456" y="262" width="450" height="216" rx="4"/></clipPath>
+  </defs>
+
+  <!-- Comic Page Gutter Background -->
+  <rect x="0" y="0" width="920" height="492" rx="12" fill="#0d0b12"/>
+
+  <!-- Page Header Strip -->
+  <text x="18" y="23" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="700" letter-spacing="3.5" fill="#d9b46c">
+    BABAK II · API DI RERUNTUHAN UTARA
+  </text>
+  <text x="902" y="23" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="2" fill="#bfb29f">
+    HALAMAN 02
+  </text>
+
+  <!-- ======================================================= -->
+  <!-- PANEL 1 (TALL LEFT): STAFF FIRE & MAGIC RUNE SPELL!     -->
+  <!-- ======================================================= -->
+  <g clip-path="url(#clipM1)">
+    <rect x="14" y="34" width="430" height="444" fill="url(#m1Sky)"/>
+
+    <!-- Comic Speed/Action Lines radiating from the spell -->
+    <g stroke="#f5d47a" stroke-opacity="0.16" stroke-width="1.2">
+      <line x1="252" y1="205" x2="30" y2="60"/>
+      <line x1="252" y1="205" x2="120" y2="38"/>
+      <line x1="252" y1="205" x2="252" y2="34"/>
+      <line x1="252" y1="205" x2="395" y2="42"/>
+      <line x1="252" y1="205" x2="444" y2="120"/>
+      <line x1="252" y1="205" x2="444" y2="235"/>
+      <line x1="252" y1="205" x2="444" y2="355"/>
+      <line x1="252" y1="205" x2="14" y2="195"/>
+    </g>
+
+    <!-- Ancient Ruined Pillars Framing -->
+    <rect x="14" y="275" width="38" height="205" fill="#0c0914"/>
+    <rect x="404" y="310" width="40" height="170" fill="#0c0914"/>
+
+    <!-- SPINNING GOLDEN MAGIC RUNE CIRCLE AROUND THE FLAME -->
+    <g transform="translate(252,202)">
+      <circle r="118" fill="url(#m1Blast)">
+        <animate attributeName="r" values="105;126;112;122;105" dur="1.3s" repeatCount="indefinite"/>
+      </circle>
+      <g opacity="0.72">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+        <circle r="84" fill="none" stroke="#f5d47a" stroke-width="2" stroke-dasharray="10 5"/>
+        <circle r="68" fill="none" stroke="#fb923c" stroke-width="1.4"/>
+        <polygon points="0,-68 58.9,34 -58.9,34" fill="none" stroke="#fef08a" stroke-width="1.3"/>
+        <polygon points="0,68 58.9,-34 -58.9,-34" fill="none" stroke="#fb923c" stroke-width="1.3"/>
+      </g>
+      <g opacity="0.52">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="22s" repeatCount="indefinite"/>
+        <circle r="98" fill="none" stroke="#fde68a" stroke-width="1.1" stroke-dasharray="3 8"/>
+      </g>
+    </g>
+
+    <!-- THE MAGE RAISING HIS STAFF -->
+    <g transform="translate(112,248)">
+      <!-- Billowing Cloak -->
+      <path fill="#0a0712" stroke="#f97316" stroke-opacity="0.48" stroke-width="1.5">
+        <animate attributeName="d"
+          values="M 10 56 C -16 105, -52 162, -78 232 L 106 232 C 88 164, 80 112, 74 58 Z;
+                  M 10 56 C -26 102, -68 152, -92 232 L 106 232 C 92 160, 82 110, 74 58 Z;
+                  M 10 56 C -10 110, -44 170, -68 232 L 106 232 C 84 168, 78 114, 74 58 Z;
+                  M 10 56 C -16 105, -52 162, -78 232 L 106 232 C 88 164, 80 112, 74 58 Z"
+          dur="2.4s" repeatCount="indefinite"/>
+      </path>
+      <!-- Raised Arm Holding Staff -->
+      <path d="M 60 64 L 128 18 L 138 30 L 76 88 Z" fill="#130e20" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.2"/>
+      <!-- Hooded Head Looking Up at Flame -->
+      <path d="M 8 56 C 4 24, 24 2, 50 8 C 70 14, 74 36, 62 58 Z" fill="#0d0917" stroke="#f5d47a" stroke-opacity="0.45" stroke-width="1.4"/>
+      <path d="M 32 24 C 46 20, 60 28, 56 46 C 46 50, 34 46, 32 24 Z" fill="#040307"/>
+      <!-- Glowing Eyes -->
+      <ellipse cx="44" cy="34" rx="3" ry="1.5" fill="#fef08a"/>
+      <ellipse cx="53" cy="34.5" rx="2.4" ry="1.4" fill="#fef08a"/>
+      <!-- Heavy Gnarled Staff -->
+      <line x1="142" y1="-34" x2="118" y2="232" stroke="#5c3a21" stroke-width="7" stroke-linecap="round"/>
+      <line x1="142" y1="-34" x2="118" y2="232" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 126 -24 C 122 -42, 134 -56, 144 -58 C 158 -52, 162 -36, 152 -22" fill="none" stroke="#f5d47a" stroke-width="2.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- ROARING MULTI-LAYER FIRE FROM STAFF TIP -->
+    <g transform="translate(252,202)">
+      <!-- Outer Roaring Red-Orange Flame -->
+      <path fill="#dc2626">
+        <animate attributeName="d"
+          values="M 0 -76 C 24 -48, 34 -16, 22 12 C 12 24, -12 24, -22 12 C -34 -16, -24 -48, 0 -76 Z;
+                  M 8 -88 C 28 -52, 36 -12, 22 12 C 12 24, -12 24, -22 12 C -30 -20, -28 -54, 8 -88 Z;
+                  M -7 -82 C 20 -54, 30 -18, 22 12 C 12 24, -12 24, -22 12 C -36 -14, -26 -50, -7 -82 Z;
+                  M 0 -76 C 24 -48, 34 -16, 22 12 C 12 24, -12 24, -22 12 C -34 -16, -24 -48, 0 -76 Z"
+          dur="0.68s" repeatCount="indefinite"/>
+      </path>
+      <!-- Mid Fiery Orange-Gold Flame -->
+      <path fill="#f97316">
+        <animate attributeName="d"
+          values="M 0 -58 C 16 -36, 22 -12, 15 9 C 8 17, -8 17, -15 9 C -22 -12, -16 -36, 0 -58 Z;
+                  M -5 -66 C 15 -38, 24 -10, 15 9 C 8 17, -8 17, -15 9 C -20 -14, -20 -40, -5 -66 Z;
+                  M 5 -62 C 19 -36, 20 -14, 15 9 C 8 17, -8 17, -15 9 C -23 -10, -14 -36, 5 -62 Z;
+                  M 0 -58 C 16 -36, 22 -12, 15 9 C 8 17, -8 17, -15 9 C -22 -12, -16 -36, 0 -58 Z"
+          dur="0.56s" repeatCount="indefinite"/>
+      </path>
+      <!-- Bright Yellow-White Core -->
+      <path fill="#fef9c3">
+        <animate attributeName="d"
+          values="M 0 -34 C 9 -20, 10 -4, 7 6 C 3 11, -3 11, -7 6 C -10 -4, -9 -20, 0 -34 Z;
+                  M 3 -40 C 10 -22, 12 -4, 7 6 C 3 11, -3 11, -7 6 C -10 -6, -8 -22, 3 -40 Z;
+                  M 0 -34 C 9 -20, 10 -4, 7 6 C 3 11, -3 11, -7 6 C -10 -4, -9 -20, 0 -34 Z"
+          dur="0.45s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- Rising Embers -->
+      <circle cx="-10" cy="-24" r="2.6" fill="#fef08a" opacity="0">
+        <animateTransform attributeName="transform" type="translate" values="0,0;-22,-55;-38,-112" dur="1.7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;0.8;0" dur="1.7s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="12" cy="-18" r="2.2" fill="#fb923c" opacity="0">
+        <animateTransform attributeName="transform" type="translate" values="0,0;24,-48;42,-104" dur="2s" begin="-0.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;0.8;0" dur="2s" begin="-0.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="2" cy="-36" r="2.8" fill="#fde047" opacity="0">
+        <animateTransform attributeName="transform" type="translate" values="0,0;-6,-62;8,-128" dur="1.9s" begin="-1.1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;0.9;0" dur="1.9s" begin="-1.1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="-18" cy="-10" r="2" fill="#f97316" opacity="0">
+        <animateTransform attributeName="transform" type="translate" values="0,0;-30,-44;-52,-88" dur="2.2s" begin="-1.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.95;0" dur="2.2s" begin="-1.5s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Stylized Comic SFX: FWOOSH!! -->
+    <g transform="translate(332,124) rotate(-11)">
+      <text x="2" y="2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="900" font-style="italic" fill="#09070f">FWOOSH!!</text>
+      <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="900" font-style="italic" fill="#fef08a" stroke="#b91c1c" stroke-width="1">
+        FWOOSH!!
+        <animate attributeName="opacity" values="0.82;1;0.82" dur="1.2s" repeatCount="indefinite"/>
+      </text>
+    </g>
+
+    <!-- Top Narration Box -->
+    <rect x="24" y="44" width="330" height="44" rx="3" fill="#f5e6c8" stroke="#0d0b12" stroke-width="2"/>
+    <text x="36" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="10.8" font-weight="700" fill="#1c140d">Tahun ke-1.247. Badai gelap menyelimuti</text>
+    <text x="36" y="79" font-family="Georgia, 'Times New Roman', serif" font-size="10.8" font-weight="700" fill="#1c140d">reruntuhan gerbang ibu kota tua.</text>
+  </g>
+  <rect x="14" y="34" width="430" height="444" rx="4" fill="none" stroke="#d9b46c" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- ======================================================= -->
+  <!-- PANEL 2 (TOP RIGHT): SEPIA FLASHBACK - YOUNG KNIGHT     -->
+  <!-- ======================================================= -->
+  <g clip-path="url(#clipM2)">
+    <rect x="456" y="34" width="450" height="216" fill="url(#m2Sepia)"/>
+
+    <!-- Warm Campfire Glow -->
+    <circle cx="715" cy="222" r="95" fill="url(#m2Camp)">
+      <animate attributeName="opacity" values="0.7;1;0.78;0.96;0.7" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Ground -->
+    <path d="M456 218 Q 680 202 906 220 L 906 250 L 456 250 Z" fill="#1b120c"/>
+
+    <!-- Young Knight Silhouette with Sword -->
+    <g transform="translate(546,144)">
+      <path d="M 6 38 C 12 22, 34 20, 44 38 L 52 80 L -2 80 Z" fill="#140d08"/>
+      <circle cx="25" cy="14" r="11" fill="#140d08"/>
+      <!-- Sword Across Knees -->
+      <line x1="22" y1="54" x2="104" y2="34" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="34" y1="42" x2="40" y2="62" stroke="#d9b46c" stroke-width="3"/>
+      <!-- Animated Glinting Sparkle on Sword Blade -->
+      <g transform="translate(82,39)">
+        <path d="M 0 -10 L 2 -2 L 10 0 L 2 2 L 0 10 L -2 2 L -10 0 L -2 -2 Z" fill="#fffbeb" opacity="0">
+          <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.55;0.65;0.76;1" dur="3.6s" repeatCount="indefinite"/>
+        </path>
+      </g>
+    </g>
+
+    <!-- Small Campfire Between Them -->
+    <g transform="translate(715,216)">
+      <path fill="#ea580c">
+        <animate attributeName="d"
+          values="M 0 -22 C 8 -12, 10 -2, 6 6 L -6 6 C -10 -2, -8 -12, 0 -22 Z;
+                  M 2 -26 C 9 -14, 10 -2, 6 6 L -6 6 C -10 -4, -7 -14, 2 -26 Z;
+                  M 0 -22 C 8 -12, 10 -2, 6 6 L -6 6 C -10 -2, -8 -12, 0 -22 Z"
+          dur="0.7s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 0 -12 C 4 -6, 4 0, 2 5 L -2 5 C -4 0, -4 -6, 0 -12 Z" fill="#fef08a"/>
+    </g>
+
+    <!-- Hooded Mage Listening (Right Side) -->
+    <g transform="translate(804,136)">
+      <path d="M 8 34 C 14 14, 34 10, 46 28 L 56 90 L -6 90 Z" fill="#120c08"/>
+      <path d="M 10 30 C 12 8, 28 2, 38 10 C 44 16, 44 26, 38 34 Z" fill="#120c08"/>
+    </g>
+
+    <!-- Caption Box -->
+    <rect x="466" y="44" width="286" height="28" rx="3" fill="#f5e6c8" stroke="#0d0b12" stroke-width="2"/>
+    <text x="609" y="62" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="700" fill="#1c140d">
+      Kenangan lama di gerbang yang sama...
+    </text>
+
+    <!-- Knight Speech Bubble -->
+    <g>
+      <path d="M 550 84 L 880 84 Q 894 84 894 98 L 894 132 Q 894 146 880 146 L 614 146 L 594 160 L 600 146 L 550 146 Q 536 146 536 132 L 536 98 Q 536 84 550 84 Z"
+            fill="#fffdf7" stroke="#0d0b12" stroke-width="2.2"/>
+      <text x="715" y="111" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700" fill="#1c140d">
+        "Suatu hari nanti, ceritakan namamu saat
+      </text>
+      <text x="715" y="130" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700" fill="#1c140d">
+        kita bertemu lagi, Tuan Penyihir."
+      </text>
+    </g>
+  </g>
+  <rect x="456" y="34" width="450" height="216" rx="4" fill="none" stroke="#d9b46c" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- ======================================================= -->
+  <!-- PANEL 3 (BOTTOM RIGHT): OPEN GRIMOIRE, LANTERN & QUILL  -->
+  <!-- ======================================================= -->
+  <g clip-path="url(#clipM3)">
+    <rect x="456" y="262" width="450" height="216" fill="url(#m3Bg)"/>
+
+    <!-- Warm Lantern Glow Left -->
+    <circle cx="524" cy="398" r="78" fill="url(#m2Camp)">
+      <animate attributeName="opacity" values="0.6;1;0.74;0.95;0.6" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Mossy Stone Table -->
+    <rect x="456" y="424" width="450" height="54" fill="#1a1622"/>
+    <line x1="456" y1="424" x2="906" y2="424" stroke="#d9b46c" stroke-opacity="0.28" stroke-width="1.2"/>
+
+    <!-- Small Glowing Lantern (Left) -->
+    <g transform="translate(524,394)">
+      <rect x="-12" y="-16" width="24" height="34" rx="4" fill="#231c2e" stroke="#d9b46c" stroke-width="1.8"/>
+      <rect x="-8" y="-10" width="16" height="22" rx="2" fill="#f59e0b" opacity="0.35"/>
+      <path fill="#fde047">
+        <animate attributeName="d"
+          values="M 0 -7 C 4 -2, 4 5, 0 8 C -4 5, -4 -2, 0 -7 Z;
+                  M 1 -9 C 5 -2, 4 5, 0 8 C -4 5, -5 -2, 1 -9 Z;
+                  M 0 -7 C 4 -2, 4 5, 0 8 C -4 5, -4 -2, 0 -7 Z"
+          dur="0.8s" repeatCount="indefinite"/>
+      </path>
+      <path d="M -15 -16 L 0 -26 L 15 -16 Z" fill="#3a2d42" stroke="#d9b46c" stroke-width="1.4"/>
+    </g>
+
+    <!-- Open Ancient Leather Grimoire -->
+    <g transform="translate(612,354)">
+      <!-- Leather Cover -->
+      <path d="M -8 10 L 112 20 L 232 10 L 228 74 L 112 84 L -4 74 Z" fill="#4a1d24" stroke="#d9b46c" stroke-width="1.4"/>
+      <!-- Left Parchment Page -->
+      <path d="M 0 6 Q 56 14 112 16 L 112 74 Q 56 72 0 66 Z" fill="#f5e6c8" stroke="#8c5828" stroke-width="1"/>
+      <!-- Right Parchment Page -->
+      <path d="M 112 16 Q 168 14 224 6 L 224 66 Q 168 72 112 74 Z" fill="#efe0be" stroke="#8c5828" stroke-width="1"/>
+      <!-- Ink Lines on Pages -->
+      <g stroke="#5c4028" stroke-width="1.4" stroke-linecap="round" opacity="0.72">
+        <line x1="16" y1="22" x2="94" y2="26"/>
+        <line x1="16" y1="34" x2="96" y2="38"/>
+        <line x1="16" y1="46" x2="88" y2="49"/>
+        <line x1="16" y1="58" x2="72" y2="60"/>
+        <line x1="128" y1="26" x2="206" y2="22"/>
+        <line x1="128" y1="38" x2="202" y2="34"/>
+      </g>
+      <!-- Animated Glowing Ink Line Being Written -->
+      <line x1="128" y1="50" x2="188" y2="47" stroke="#c97a36" stroke-width="2" stroke-linecap="round" stroke-dasharray="62" stroke-dashoffset="62">
+        <animate attributeName="stroke-dashoffset" values="62;0;0;62" keyTimes="0;0.65;0.88;1" dur="4.2s" repeatCount="indefinite"/>
+      </line>
+      <!-- Animated Feather Quill Pen -->
+      <g transform="translate(152,48)">
+        <animateTransform attributeName="transform" type="translate" values="128,50;158,48;188,47;188,47;128,50" keyTimes="0;0.32;0.65;0.88;1" dur="4.2s" repeatCount="indefinite"/>
+        <path d="M 0 0 L 18 -34 C 30 -44, 42 -48, 48 -46 C 42 -34, 30 -20, 12 -10 Z" fill="#fef3c7" stroke="#8c5828" stroke-width="1"/>
+        <line x1="0" y1="0" x2="36" y2="-38" stroke="#8c5828" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- Subtle Writing SFX -->
+    <text x="848" y="346" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" font-weight="700" fill="#d9b46c" opacity="0.68">
+      sret... sret...
+    </text>
+
+    <!-- Caption Box -->
+    <rect x="466" y="272" width="430" height="44" rx="3" fill="#f5e6c8" stroke="#0d0b12" stroke-width="2"/>
+    <text x="478" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-weight="700" fill="#1c140d">Kini menaranya hanya menyisakan lumut. Sang penyihir</text>
+    <text x="478" y="307" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-weight="700" fill="#1c140d">mencatat kisah itu sebelum fajar, agar tak dilupakan waktu.</text>
+  </g>
+  <rect x="456" y="262" width="450" height="216" rx="4" fill="none" stroke="#d9b46c" stroke-opacity="0.55" stroke-width="2"/>
+</svg>
