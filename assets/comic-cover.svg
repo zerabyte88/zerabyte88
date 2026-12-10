@@ -16,7 +16,7 @@
       <stop offset="0%" stop-color="#fffbeb" stop-opacity="0"/>
       <stop offset="50%" stop-color="#ffffff" stop-opacity="0.85"/>
       <stop offset="100%" stop-color="#fffbeb" stop-opacity="0"/>
-      <animateTransform attributeName="gradientTransform" type="translate" values="-240 0;-240 0;1160 0" keyTimes="0;0.48;1" dur="7.5s" repeatCount="indefinite"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-520 0;-520 0;360 0" keyTimes="0;0.48;1" dur="7.5s" repeatCount="indefinite"/>
     </linearGradient>
     <clipPath id="coverFrame"><rect x="10" y="10" width="900" height="460" rx="8"/></clipPath>
   </defs>
