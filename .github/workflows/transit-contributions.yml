@@ -1,4 +1,4 @@
-name: generate fantasy kingdom contribution graph
+name: generate transit contribution graph
 
 on:
   schedule:
@@ -20,8 +20,8 @@ jobs:
       - name: checkout repository
         uses: actions/checkout@v4
 
-      - name: generate forest contribution graph SVGs
-        run: python3 .github/scripts/generate_forest_contrib.py --user "${{ github.repository_owner }}" --out-dir dist
+      - name: generate transit contribution graph SVGs
+        run: python3 .github/scripts/generate_transit_contrib.py --user "${{ github.repository_owner }}" --out-dir dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 132" width="100%" height="100%" role="img" aria-label="Tokyo Central Terminus Ticket Footer (Dark Mode)">
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs>
+    <clipPath id="footer-clip-dark">
+      <rect x="0.75" y="0.75" width="918.5" height="130.5" rx="14" />
+    </clipPath>
+    <clipPath id="footer-rail-clip-dark">
+      <rect x="28" y="114" width="864" height="6" rx="3" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Ticket Card -->
+  <rect x="0.75" y="0.75" width="918.5" height="130.5" rx="14" fill="#0f1419" stroke="#2a3642" stroke-width="1.5" />
+
+  <g clip-path="url(#footer-clip-dark)">
+    <!-- Subtle Stub Background -->
+    <rect x="680" y="1" width="239" height="130" fill="#161d24" fill-opacity="0.7" />
+    <!-- Dashed Ticket Stub Divider -->
+    <line x1="680" y1="10" x2="680" y2="108" stroke="#2a3642" stroke-width="1.5" stroke-dasharray="5 4" />
+    <!-- Top and Bottom Punch Notches on Divider -->
+    <circle cx="680" cy="0" r="8" fill="#0b0f14" stroke="#2a3642" stroke-width="1.2" />
+    <circle cx="680" cy="132" r="8" fill="#0b0f14" stroke="#2a3642" stroke-width="1.2" />
+  </g>
+
+  <!-- Left Main Ticket Zone -->
+  <g transform="translate(28, 28)">
+    <circle cx="5" cy="-4" r="4" fill="#00b871" />
+    <text x="16" y="0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="2" fill="#00b871">TERMINUS · JY-01 · END OF LINE</text>
+
+    <text x="0" y="34" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="2" fill="#f4f7f9">THANK YOU FOR RIDING YAMANOTE LINE</text>
+    <text x="0" y="60" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#8b9cb0">Please mind the gap · Next express train departing shortly.</text>
+  </g>
+
+  <!-- Right Stub Zone: Commuter Pass & Barcode -->
+  <g transform="translate(702, 24)">
+    <text x="0" y="4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" letter-spacing="1.6" fill="#f97316">COMMUTER PASS</text>
+    <text x="190" y="4" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#8b9cb0">NO. JY-0001</text>
+
+    <!-- Vector Barcode -->
+    <g transform="translate(0, 18)" fill="#f4f7f9" opacity="0.88">
+      <rect x="0" y="0" width="3" height="38" />
+      <rect x="6" y="0" width="1.5" height="38" />
+      <rect x="11" y="0" width="4" height="38" />
+      <rect x="18" y="0" width="2" height="38" />
+      <rect x="24" y="0" width="5" height="38" />
+      <rect x="33" y="0" width="1.5" height="38" />
+      <rect x="38" y="0" width="3" height="38" />
+      <rect x="45" y="0" width="2" height="38" />
+      <rect x="51" y="0" width="4.5" height="38" />
+      <rect x="59" y="0" width="1.5" height="38" />
+      <rect x="64" y="0" width="3" height="38" />
+      <rect x="71" y="0" width="5" height="38" />
+      <rect x="80" y="0" width="2" height="38" />
+      <rect x="86" y="0" width="1.5" height="38" />
+      <rect x="91" y="0" width="4" height="38" />
+      <rect x="99" y="0" width="2.5" height="38" />
+      <rect x="105" y="0" width="1.5" height="38" />
+      <rect x="110" y="0" width="5" height="38" />
+      <rect x="119" y="0" width="2" height="38" />
+      <rect x="125" y="0" width="3.5" height="38" />
+      <rect x="132" y="0" width="1.5" height="38" />
+      <rect x="137" y="0" width="4" height="38" />
+      <rect x="145" y="0" width="2" height="38" />
+      <rect x="151" y="0" width="3" height="38" />
+      <rect x="158" y="0" width="5" height="38" />
+      <rect x="167" y="0" width="1.5" height="38" />
+      <rect x="172" y="0" width="3" height="38" />
+      <rect x="179" y="0" width="2" height="38" />
+      <rect x="185" y="0" width="4.5" height="38" />
+    </g>
+
+    <text x="95" y="72" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="#5c6f82">VALID ALL ZONES · 24/7</text>
+  </g>
+
+  <!-- Bottom Dual-Color Transit Strip with Gliding Train Marker -->
+  <g clip-path="url(#footer-rail-clip-dark)">
+    <rect x="28" y="114" width="648" height="6" fill="#00b871" />
+    <rect x="676" y="114" width="216" height="6" fill="#f97316" />
+    <rect x="0" y="114" width="44" height="6" rx="3" fill="#f4f7f9">
+      <animate attributeName="x" from="-44" to="920" dur="7s" repeatCount="indefinite" />
+    </rect>
+  </g>
+</svg>

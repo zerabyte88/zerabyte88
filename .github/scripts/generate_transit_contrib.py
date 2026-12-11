@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Fantasy Kingdom GitHub contribution graph SVGs (dark & light)."""
+"""Generate Japanese Transit LED Departure Matrix contribution graph SVGs (dark & light)."""
 
 import argparse
 import datetime
@@ -41,24 +41,28 @@ LEVEL_MAP = {
 
 THEMES = {
     "dark": {
-        "bg": "#141118",
-        "border": "#d9b46c",
-        "border_opacity": "0.38",
-        "soil": "#211c26",
-        "levels": ["#211c26", "#4f2d4f", "#8f2428", "#c97a36", "#f5d47a"],
-        "month_text": "#bfb29f",
-        "total_text": "#f4ebda",
-        "legend_text": "#d9b46c",
+        "bg": "#0f1419",
+        "header_bg": "#161d24",
+        "border": "#2a3642",
+        "divider": "#2a3642",
+        "primary": "#f4f7f9",
+        "secondary": "#8b9cb0",
+        "muted": "#5c6f82",
+        "green": "#00b871",
+        "orange": "#f97316",
+        "levels": ["#18212b", "#0b4f3a", "#008f5d", "#00c87d", "#f97316"],
     },
     "light": {
-        "bg": "#f8f1e3",
-        "border": "#8c5828",
-        "border_opacity": "0.45",
-        "soil": "#ede2ce",
-        "levels": ["#ede2ce", "#d8b798", "#b86b4b", "#8f2428", "#4f1b24"],
-        "month_text": "#5c4b3b",
-        "total_text": "#231c15",
-        "legend_text": "#8c5828",
+        "bg": "#f7f8fa",
+        "header_bg": "#ffffff",
+        "border": "#cfd8e3",
+        "divider": "#cfd8e3",
+        "primary": "#0f172a",
+        "secondary": "#475569",
+        "muted": "#64748b",
+        "green": "#008f56",
+        "orange": "#ea580c",
+        "levels": ["#e8edf2", "#a7f3d0", "#34d399", "#008f56", "#ea580c"],
     },
 }
 
@@ -67,16 +71,13 @@ MONTH_ABBR = [
     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ]
 
+WEEKDAY_LABELS = {
+    1: "Mon",
+    3: "Wed",
+    5: "Fri",
+}
 
-class LCG:
-    """Deterministic pseudo-random generator for reproducible SVG animations."""
-
-    def __init__(self, seed: int) -> None:
-        self.state = seed & 0xFFFFFFFF
-
-    def next(self) -> float:
-        self.state = (self.state * 1664525 + 1013904223) & 0xFFFFFFFF
-        return self.state / 4294967296.0
+MONO_FONT = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
 
 
 def fetch_calendar(username: str, token: str) -> dict:
@@ -91,7 +92,7 @@ def fetch_calendar(username: str, token: str) -> dict:
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "forest-contrib-svg-generator",
+            "User-Agent": "transit-contrib-svg-generator",
         },
         method="POST",
     )
@@ -115,13 +116,19 @@ def fetch_calendar(username: str, token: str) -> dict:
 
 def build_demo_calendar() -> dict:
     """Deterministic 52-week sample calendar for local verification."""
-    end_date = datetime.date(2026, 11, 20)
+    end_date = datetime.date(2026, 12, 10)
     days_since_sunday = (end_date.weekday() + 1) % 7
     start_date = end_date - datetime.timedelta(days=days_since_sunday + 52 * 7)
 
     weeks = []
     total = 0
-    level_names = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
+    level_names = [
+        "NONE",
+        "FIRST_QUARTILE",
+        "SECOND_QUARTILE",
+        "THIRD_QUARTILE",
+        "FOURTH_QUARTILE",
+    ]
     counts = [0, 2, 5, 9, 15]
 
     for w in range(53):
@@ -160,14 +167,13 @@ def render_svg(calendar: dict, theme_name: str) -> str:
     weeks = calendar.get("weeks", [])[-53:]
     total = int(calendar.get("totalContributions", 0))
 
-    width = 800
-    height = 175
-    cell = 11
-    gap = 3
+    width = 920
+    height = 222
+    cell = 12.0
+    gap = 3.5
     step = cell + gap
-    grid_w = max(1, len(weeks)) * step - gap
-    origin_x = (width - grid_w) / 2.0
-    origin_y = 40
+    origin_x = 64.0
+    origin_y = 74.0
 
     month_labels = []
     last_month = None
@@ -181,13 +187,21 @@ def render_svg(calendar: dict, theme_name: str) -> str:
             month_num = int(first_date[5:7])
             if month_num != last_month:
                 x = origin_x + idx * step
-                if x - last_label_x >= 34:
+                if x - last_label_x >= 36.0:
                     month_labels.append(
-                        f'  <text x="{x:.1f}" y="28" fill="{theme["month_text"]}" '
-                        f'font-size="10" font-weight="500">{MONTH_ABBR[month_num - 1]}</text>'
+                        f'    <text x="{x:.1f}" y="66" fill="{theme["secondary"]}" '
+                        f'font-size="10" font-weight="600">{MONTH_ABBR[month_num - 1]}</text>'
                     )
                     last_label_x = x
                 last_month = month_num
+
+    weekday_labels = []
+    for d_idx, label in WEEKDAY_LABELS.items():
+        ly = origin_y + d_idx * step + 9.5
+        weekday_labels.append(
+            f'    <text x="28" y="{ly:.1f}" fill="{theme["muted"]}" '
+            f'font-size="9.5" font-weight="600">{label}</text>'
+        )
 
     cells = []
     for w_idx, week in enumerate(weeks):
@@ -200,40 +214,61 @@ def render_svg(calendar: dict, theme_name: str) -> str:
             cnt = int(day.get("contributionCount", 0))
             date_str = escape(str(day.get("date", "")))
             color = theme["levels"][lvl]
+            noun = "departure" if cnt == 1 else "departures"
             cells.append(
-                f'    <rect x="{x:.1f}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{color}">'
-                f'<title>{cnt} jejak pada {date_str}</title></rect>'
+                f'    <rect x="{x:.1f}" y="{y:.1f}" width="{cell:g}" height="{cell:g}" rx="2.5" fill="{color}">'
+                f'<title>{cnt} {noun} on {date_str}</title></rect>'
             )
 
-    right_edge = origin_x + grid_w
-    more_x = right_edge
-    legend_squares_start = right_edge - 54 - (5 * step - gap)
-    less_x = legend_squares_start - 8
+    right_edge = 892.0
+    express_x = right_edge
+    legend_squares_start = right_edge - 58.0 - (5.0 * step - gap)
+    quiet_x = legend_squares_start - 8.0
 
     legend_rects = []
     for i, color in enumerate(theme["levels"]):
         lx = legend_squares_start + i * step
         legend_rects.append(
-            f'    <rect x="{lx:.1f}" y="146" width="{cell}" height="{cell}" rx="2.5" fill="{color}"/>'
+            f'    <rect x="{lx:.1f}" y="189" width="{cell:g}" height="{cell:g}" rx="2.5" fill="{color}" />'
         )
 
-    total_label = f"{total:,} jejak dalam setahun terakhir"
+    total_label = f"{total:,} DEPARTURES · PAST 12 MONTHS"
+    clip_id = f"contrib-clip-{theme_name}"
 
     lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="100%">',
-        f'  <rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="14" '
-        f'fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-opacity="{theme["border_opacity"]}" stroke-width="1.5"/>',
-        '  <g font-family="Georgia, \'Times New Roman\', serif">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="100%" role="img" aria-label="Tokyo Station Departure Matrix ({escape(theme_name)})">',
+        '  <style>@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>',
+        '  <defs>',
+        f'    <clipPath id="{clip_id}">',
+        f'      <rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="12" />',
+        '    </clipPath>',
+        '  </defs>',
+        f'  <rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="12" fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-width="1.5" />',
+        f'  <g clip-path="url(#{clip_id})">',
+        f'    <rect x="1" y="1" width="918" height="47" fill="{theme["header_bg"]}" />',
+        f'    <rect x="1" y="1" width="688" height="4" fill="{theme["green"]}" />',
+        f'    <rect x="689" y="1" width="230" height="4" fill="{theme["orange"]}" />',
+        f'    <line x1="1" y1="48" x2="919" y2="48" stroke="{theme["divider"]}" stroke-width="1" />',
+        '  </g>',
+        f'  <g font-family="{MONO_FONT}">',
+        f'    <circle cx="33" cy="27" r="4" fill="{theme["green"]}">',
+        '      <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite" />',
+        '    </circle>',
+        f'    <text x="45" y="30.5" fill="{theme["primary"]}" font-size="11" font-weight="700" letter-spacing="1.4">JY-01 · DEPARTURE MATRIX</text>',
+        f'    <text x="892" y="30.5" text-anchor="end" fill="{theme["secondary"]}" font-size="10.5" font-weight="700" letter-spacing="1">{escape(total_label)}</text>',
+        '  </g>',
+        f'  <g font-family="{MONO_FONT}">',
         *month_labels,
+        *weekday_labels,
         '  </g>',
         '  <g>',
         *cells,
         '  </g>',
-        '  <g font-family="Georgia, \'Times New Roman\', serif" font-size="11">',
-        f'    <text x="{origin_x:.1f}" y="155" fill="{theme["total_text"]}" font-weight="600">{escape(total_label)}</text>',
-        f'    <text x="{less_x:.1f}" y="155" fill="{theme["legend_text"]}" text-anchor="end">Sunyi</text>',
+        f'  <g font-family="{MONO_FONT}" font-size="10" font-weight="600">',
+        f'    <text x="28" y="198.5" fill="{theme["muted"]}" letter-spacing="1.2">SERVICE LOG · DAILY SCHEDULE</text>',
+        f'    <text x="{quiet_x:.1f}" y="198.5" fill="{theme["secondary"]}" text-anchor="end">Quiet</text>',
         *legend_rects,
-        f'    <text x="{more_x:.1f}" y="155" fill="{theme["legend_text"]}" text-anchor="end">Membara</text>',
+        f'    <text x="{express_x:.1f}" y="198.5" fill="{theme["orange"]}" text-anchor="end">Express</text>',
         '  </g>',
         '</svg>',
     ]
@@ -241,7 +276,7 @@ def render_svg(calendar: dict, theme_name: str) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate Lo-fi Forest Night contribution graph SVGs.")
+    parser = argparse.ArgumentParser(description="Generate Japanese Transit contribution graph SVGs.")
     parser.add_argument("--user", help="GitHub username to fetch contributions for.")
     parser.add_argument("--out-dir", default="dist", help="Output directory (default: dist).")
     parser.add_argument("--demo", action="store_true", help="Generate deterministic sample data without network/token.")
@@ -262,7 +297,7 @@ def main() -> int:
     os.makedirs(args.out_dir, exist_ok=True)
     for variant in ("dark", "light"):
         svg_content = render_svg(calendar, variant)
-        out_path = os.path.join(args.out_dir, f"fantasy-contrib-{variant}.svg")
+        out_path = os.path.join(args.out_dir, f"transit-contrib-{variant}.svg")
         with open(out_path, "w", encoding="utf-8") as fh:
             fh.write(svg_content)
 

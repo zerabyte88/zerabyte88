@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 74" width="100%" height="100%" role="img" aria-label="Platform 01: Continuous Operation (Dark Mode)">
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs>
+    <clipPath id="heading-platform1-clip-dark">
+      <rect x="0.75" y="0.75" width="918.5" height="72.5" rx="10" />
+    </clipPath>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="918.5" height="72.5" rx="10" fill="#0f1419" stroke="#2a3642" stroke-width="1.5" />
+
+  <g clip-path="url(#heading-platform1-clip-dark)">
+    <rect x="0.75" y="0.75" width="6.5" height="72.5" fill="#f97316" />
+  </g>
+
+  <!-- Platform 01 Badge -->
+  <g transform="translate(26, 17)">
+    <rect x="0" y="0" width="40" height="40" rx="8" fill="#f97316" fill-opacity="0.14" stroke="#f97316" stroke-opacity="0.75" stroke-width="1.2" />
+    <text x="20" y="26" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="800" fill="#f97316">01</text>
+    <circle cx="34" cy="6" r="3" fill="#f59e0b">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Platform Copy -->
+  <text x="82" y="30" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" letter-spacing="2.5" fill="#f97316">PLATFORM 01 · CONTINUOUS OPERATION</text>
+  <text x="82" y="53" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#f4f7f9">Consecutive days in uninterrupted rail service along the express corridor.</text>
+
+  <!-- Right Directional Sign -->
+  <text x="892" y="42" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.8" fill="#8b9cb0">CHUO EXPRESS  &#9656;</text>
+</svg>
