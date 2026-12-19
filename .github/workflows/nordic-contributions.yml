@@ -1,4 +1,4 @@
-name: generate transit contribution graph
+name: generate nordic contribution graph
 
 on:
   schedule:
@@ -20,8 +20,8 @@ jobs:
       - name: checkout repository
         uses: actions/checkout@v4
 
-      - name: generate transit contribution graph SVGs
-        run: python3 .github/scripts/generate_transit_contrib.py --user "${{ github.repository_owner }}" --out-dir dist
+      - name: generate nordic contribution graph SVGs
+        run: python3 .github/scripts/generate_nordic_contrib.py --user "${{ github.repository_owner }}" --out-dir dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

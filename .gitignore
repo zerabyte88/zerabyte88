@@ -1,0 +1,19 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+key.properties
+local.properties
+secrets.*
+credentials.*
+service-account*.json
+
+# Build and cache artifacts
+__pycache__/
+*.pyc
+dist/

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 34" width="100%" height="100%" role="img" aria-label="Nordic Frost Divider (Light Mode)">
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="div-line-left-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c8d8e6" stop-opacity="0" />
+      <stop offset="70%" stop-color="#9fb8ce" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#2b728e" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="div-line-right-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b728e" stop-opacity="0.55" />
+      <stop offset="30%" stop-color="#9fb8ce" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#c8d8e6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <line x1="28" y1="17" x2="418" y2="17" stroke="url(#div-line-left-light)" stroke-width="1.2" />
+  <line x1="502" y1="17" x2="892" y2="17" stroke="url(#div-line-right-light)" stroke-width="1.2" />
+
+  <!-- Flanking Subtle Frost Diamonds -->
+  <polygon points="432,14 435,17 432,20 429,17" fill="#6b8fad" opacity="0.75" />
+  <polygon points="488,14 491,17 488,20 485,17" fill="#6b8fad" opacity="0.75" />
+
+  <!-- Minimalist 6-Point Nordic Snowflake Crystal -->
+  <g transform="translate(460, 17)" stroke="#2b728e" stroke-width="1.2" stroke-linecap="round" opacity="0.85">
+    <animate attributeName="opacity" values="0.9;0.45;0.9" dur="6s" repeatCount="indefinite" />
+    <line x1="0" y1="-9" x2="0" y2="9" />
+    <line x1="-7.8" y1="-4.5" x2="7.8" y2="4.5" />
+    <line x1="-7.8" y1="4.5" x2="7.8" y2="-4.5" />
+    <circle cx="0" cy="0" r="2.2" fill="#f6f9fc" stroke="#2b728e" stroke-width="1.1" />
+  </g>
+</svg>
