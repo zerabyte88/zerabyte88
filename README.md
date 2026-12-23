@@ -1,9 +1,9 @@
 <div align="center">
-  <!-- HEADER: NORDIC WINTER LANDSCAPE -->
+  <!-- HEADER: CHAPTER 01 - DEPARTURE FROM THE FJORD CABIN -->
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/nordic-header-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/nordic-header-light.svg" />
-    <img src="./assets/nordic-header-dark.svg" width="100%" alt="Nordic Winter Landscape" />
+    <img src="./assets/nordic-header-dark.svg" width="100%" alt="Nordic Winter Fjord Landscape" />
   </picture>
   <br/><br/>
 
@@ -13,6 +13,42 @@
     <source media="(prefers-color-scheme: light)" srcset="./assets/nordic-divider-light.svg" />
     <img src="./assets/nordic-divider-dark.svg" width="100%" alt="" />
   </picture>
+  <br/><br/>
+
+  <!-- MIDDLE: CHAPTER 02 - CROSSING THE WOODLAND FOOTBRIDGE -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/nordic-middle-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/nordic-middle-light.svg" />
+    <img src="./assets/nordic-middle-dark.svg" width="100%" alt="Nordic Winter Forest and Timber Footbridge" />
+  </picture>
+  <br/><br/>
+
+  <!-- DIVIDER -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/nordic-divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/nordic-divider-light.svg" />
+    <img src="./assets/nordic-divider-dark.svg" width="100%" alt="" />
+  </picture>
+  <br/><br/>
+
+  <!-- FOOTER: CHAPTER 03 - SETTING OUT INTO THE FJORD COVE -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/nordic-footer-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/nordic-footer-light.svg" />
+    <img src="./assets/nordic-footer-dark.svg" width="100%" alt="Nordic Winter Fjord Cove" />
+  </picture>
+  <br/><br/>
+
+  <!-- DIVIDER -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/nordic-divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/nordic-divider-light.svg" />
+    <img src="./assets/nordic-divider-dark.svg" width="100%" alt="" />
+  </picture>
+  <br/><br/>
+
+  <!-- PROFILE VIEWS -->
+  <img src="https://komarev.com/ghpvc/?username=zerabyte88&style=for-the-badge&color=3b6e8c&label=VISITORS" alt="Visitors" />
   <br/><br/>
 
   <!-- STREAK STATS -->
@@ -23,30 +59,10 @@
   </picture>
   <br/><br/>
 
-  <!-- DIVIDER -->
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/nordic-divider-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/nordic-divider-light.svg" />
-    <img src="./assets/nordic-divider-dark.svg" width="100%" alt="" />
-  </picture>
-  <br/><br/>
-
   <!-- CONTRIBUTION MATRIX -->
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zerabyte88/zerabyte88/output/nordic-contrib-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zerabyte88/zerabyte88/output/nordic-contrib-light.svg" />
     <img src="https://raw.githubusercontent.com/zerabyte88/zerabyte88/output/nordic-contrib-dark.svg" width="100%" alt="Nordic Winter Contribution Matrix" />
   </picture>
-  <br/><br/>
-
-  <!-- FOOTER: NORDIC SHORELINE -->
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/nordic-footer-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/nordic-footer-light.svg" />
-    <img src="./assets/nordic-footer-dark.svg" width="100%" alt="Nordic Winter Shoreline" />
-  </picture>
-  <br/><br/>
-
-  <!-- PROFILE VIEWS -->
-  <img src="https://komarev.com/ghpvc/?username=zerabyte88&style=for-the-badge&color=3b6e8c&label=VISITORS" alt="Visitors" />
 </div>
